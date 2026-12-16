@@ -1,6 +1,7 @@
 import { BookOpen, Cpu, Lamp, Wrench } from 'lucide-react'
 import { memo, useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { resolveImageUrl } from '@/lib/image-url'
 import type { Listing } from '@/types/marketplace'
 
 interface ProductImageProps {
@@ -49,6 +50,7 @@ export const ProductImage = memo(function ProductImage({
   className = '',
 }: ProductImageProps) {
   const [hasError, setHasError] = useState(false)
+  const imageSrc = resolveImageUrl(src)
   const fallback = FALLBACK_META[category]
   const FallbackIcon = fallback.Icon
 
@@ -64,7 +66,7 @@ export const ProductImage = memo(function ProductImage({
         className,
       )}
     >
-      {hasError || !src ? (
+      {hasError || !imageSrc ? (
         compact ? (
           <div className="flex h-full w-full items-center justify-center">
             <FallbackIcon className={`size-4 ${fallback.iconColor}`} />
@@ -81,7 +83,7 @@ export const ProductImage = memo(function ProductImage({
         )
       ) : (
         <img
-          src={src}
+          src={imageSrc}
           alt={alt}
           loading="lazy"
           decoding="async"

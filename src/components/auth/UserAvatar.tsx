@@ -1,6 +1,7 @@
 import { UserCheck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { resolveImageUrl } from '@/lib/image-url'
 
 interface UserAvatarProps {
   src?: string | null
@@ -36,6 +37,7 @@ export function UserAvatar({
   }, [src])
 
   const initials = getInitials(name)
+  const imageSrc = resolveImageUrl(src)
 
   return (
     <div
@@ -45,9 +47,9 @@ export function UserAvatar({
         className,
       )}
     >
-      {src && !imgError ? (
+      {imageSrc && !imgError ? (
         <img
-          src={src}
+          src={imageSrc}
           alt={name ? `${name} avatar` : 'Profile photo'}
           onError={() => setImgError(true)}
           className="h-full w-full object-cover"

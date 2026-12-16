@@ -7,6 +7,7 @@ import { GlassSelect } from '@/components/liquid-glass/glass-select'
 import { GlassTabs } from '@/components/liquid-glass/glass-tabs'
 import { ListingCard } from '@/components/marketplace/ListingCard'
 import { useAuth } from '@/context/AuthContext'
+import { resolveImageUrl } from '@/lib/image-url'
 import { formatSupabaseError } from '@/lib/error-formatting'
 import { CAMPUSES } from '@/data/campuses'
 import { prepareListingImage, type PreparedListingImage } from '@/lib/image'
@@ -601,7 +602,7 @@ export function SellPage({ campusId, editingListing = null, onCreated, onCancel 
                   className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--cs-border)] bg-[var(--cs-surface-muted)]"
                 >
                   <img
-                    src={url}
+                    src={resolveImageUrl(url) ?? url}
                     alt={`Existing listing photo ${index + 1}`}
                     className="h-full w-full object-cover"
                   />

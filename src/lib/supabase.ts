@@ -4,10 +4,7 @@ const rawSupabaseUrl = import.meta.env.VITE_SUPABASE_URL?.trim() ?? ''
 // Normalize in case VITE_SUPABASE_URL includes a trailing /rest/v1/ path
 const supabaseUrl = rawSupabaseUrl.replace(/\/rest\/v1\/?$/i, '').replace(/\/+$/, '')
 
-const supabaseKey = (
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-  import.meta.env.VITE_SUPABASE_ANON_KEY
-)?.trim()
+const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim() ?? ''
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey)
 

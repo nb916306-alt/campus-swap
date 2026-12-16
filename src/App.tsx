@@ -34,6 +34,7 @@ import {
 } from '@/lib/chats'
 import { checkIsAdmin } from '@/lib/moderation'
 import { fetchNotifications, subscribeToNotifications } from '@/lib/notifications'
+import { supabase } from '@/lib/supabase'
 import { AdminDashboardPage } from '@/pages/AdminDashboardPage'
 import { ChatsPage } from '@/pages/ChatsPage'
 import { HomePage } from '@/pages/HomePage'
@@ -94,10 +95,50 @@ function CampusSwapShell() {
   const [profileSubView, setProfileSubView] = useState<'main' | 'blocked'>('main')
   const [introVisible, setIntroVisible] = useState(shouldPlayIntro)
   const [introFinished, setIntroFinished] = useState(false)
+  const [emailLinkNotice, setEmailLinkNotice] = useState<{ success: boolean; text: string } | null>(null)
   const introStartedAt = useRef(Date.now())
   const introRevealed = useRef(false)
   const userRef = useRef(user)
   userRef.current = user
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const tokenHash = params.get('token_hash')
+    const rawType = params.get('type')
+    if (!tokenHash || !rawType || !['signup', 'email', 'recovery'].includes(rawType)) return
+
+    params.delete('token_hash')
+    params.delete('type')
+    const cleanSearch = params.toString()
+    window.history.replaceState(
+      window.history.state,
+      '',
+      `${window.location.pathname}${cleanSearch ? `?${cleanSearch}` : ''}${window.location.hash}`,
+    )
+
+    if (!supabase) {
+      setEmailLinkNotice({ success: false, text: 'Could not verify this email link. Please request a new one.' })
+      return
+    }
+
+    const type = rawType as 'signup' | 'email' | 'recovery'
+    void supabase.auth.verifyOtp({ token_hash: tokenHash, type })
+      .then(({ error }) => {
+        if (error) {
+          setEmailLinkNotice({ success: false, text: 'This email link is invalid or expired. Please request a new one.' })
+          return
+        }
+        setEmailLinkNotice({
+          success: true,
+          text: type === 'recovery'
+            ? 'Your password reset link is verified. You can now set a new password.'
+            : 'Your email is verified. Welcome to CampusSwap!',
+        })
+      })
+      .catch(() => {
+        setEmailLinkNotice({ success: false, text: 'Could not verify this email link. Please try again.' })
+      })
+  }, [])
 
   const handleIntroDone = useCallback(() => setIntroFinished(true), [])
 
@@ -598,6 +639,21 @@ function CampusSwapShell() {
 
   return (
     <div className="relative min-h-dvh w-full max-w-full overflow-x-clip bg-[var(--cs-bg)] text-[var(--cs-ink)]">
+      {emailLinkNotice && (
+        <div
+          role={emailLinkNotice.success ? 'status' : 'alert'}
+          className={`relative z-[10000] mx-auto mt-3 flex max-w-2xl items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-sm font-medium ${
+            emailLinkNotice.success
+              ? 'border-[var(--cs-success-border)] bg-[var(--cs-success-soft)] text-[var(--cs-success-ink)]'
+              : 'border-[var(--cs-warning-border)] bg-[var(--cs-warning-soft)] text-[var(--cs-warning-ink)]'
+          }`}
+        >
+          <span>{emailLinkNotice.text}</span>
+          <button type="button" aria-label="Dismiss message" onClick={() => setEmailLinkNotice(null)}>
+            <X className="size-4" />
+          </button>
+        </div>
+      )}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-64 max-w-full overflow-hidden bg-gradient-to-b from-[#ffe9df]/55 via-[#ebe7ff]/35 to-transparent dark:from-[#e85d3f]/15 dark:via-[#4f46e5]/12"

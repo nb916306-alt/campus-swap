@@ -66,7 +66,9 @@ export async function submitListingReport(input: {
   if (!supabase) return { error: SUPABASE_CONFIG_ERROR }
 
   // Client-side cooldown guard (best-effort UX guard; server RLS / DB constraints are the real protection)
-  await Cooldown.guard(`report-${input.reporterId}`, 3000)
+  if (!Cooldown.guard(`report-${input.reporterId}`, 3000)) {
+    return { error: 'Please wait a moment before submitting another report.' }
+  }
 
   const trimmedDetails = input.details?.trim() ?? ''
   if (trimmedDetails.length > MAX_REPORT_DETAILS_LENGTH) {

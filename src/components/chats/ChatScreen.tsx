@@ -677,7 +677,7 @@ export function ChatScreen({
                       }`}
                     >
                       <div
-                        className={`max-w-[82%] rounded-2xl px-3.5 py-2 text-[14px] leading-snug break-words whitespace-pre-wrap sm:max-w-[72%] ${
+                        className={`cs-emoji-text max-w-[82%] rounded-2xl px-3.5 py-2 text-[14px] leading-snug break-words whitespace-pre-wrap sm:max-w-[72%] ${
                           isMine
                             ? isFailed
                               ? 'rounded-br-sm border border-[var(--cs-danger-border)] bg-[var(--cs-danger)] text-[var(--cs-danger-on)]'
@@ -760,6 +760,7 @@ export function ChatScreen({
               placeholder={isChatBlocked ? 'Messaging disabled' : 'Write a message...'}
               value={draft}
               onValueChange={setDraft}
+              inputClassName="cs-emoji-text"
               onFocus={() => {
                 window.setTimeout(() => scrollToBottom('smooth'), 120)
               }}

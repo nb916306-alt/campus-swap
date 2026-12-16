@@ -378,7 +378,9 @@ export async function sendChatMessage(
   if (!supabase) return { data: null, error: SUPABASE_CONFIG_ERROR }
 
   // Client-side cooldown guard (best-effort UX guard; server RLS is the real protection)
-  await Cooldown.guard(`msg-${chatId}-${senderId}`, 2000)
+  if (!Cooldown.guard(`msg-${chatId}-${senderId}`, 1500)) {
+    return { data: null, error: 'Please wait a moment before sending another message.' }
+  }
 
   const content = rawContent.trim()
   if (content.length === 0) {

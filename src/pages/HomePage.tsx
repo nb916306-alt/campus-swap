@@ -12,6 +12,7 @@ import { ConfirmBlockDialog } from '@/components/moderation/ConfirmBlockDialog'
 import { ReportSheet } from '@/components/moderation/ReportSheet'
 import { useAuth } from '@/context/AuthContext'
 import { CAMPUSES } from '@/data/campuses'
+import { formatSupabaseError } from '@/lib/error-formatting'
 import {
   DISCOVER_PAGE_SIZE,
   fetchFavoriteListings,
@@ -190,7 +191,7 @@ export function HomePage({
       )
       if (!active) return
       if (res.error) {
-        setListingsError(res.error)
+        setListingsError(formatSupabaseError(res.error))
         setCampusListings([])
         setTotalCount(0)
         setHasMore(false)
@@ -220,7 +221,7 @@ export function HomePage({
     )
     setLoadingMore(false)
     if (res.error) {
-      setListingsError(res.error)
+      setListingsError(formatSupabaseError(res.error))
       return
     }
     setCampusListings((prev) => {
@@ -247,7 +248,7 @@ export function HomePage({
       const res = await fetchFavoriteListings(user.id)
       if (!active) return
       if (res.error) {
-        setFavoriteError(res.error)
+        setFavoriteError(formatSupabaseError(res.error))
       } else {
         setFavoriteIds(res.ids)
         setFavoriteListings(res.listings)
@@ -331,7 +332,7 @@ export function HomePage({
       const res = await toggleFavoriteListing(user.id, id, isCurrentlySaved)
       setSavingId(null)
       if (res.error) {
-        setFavoriteError(res.error)
+        setFavoriteError(formatSupabaseError(res.error))
         setFavoriteIds((prev) =>
           isCurrentlySaved ? [...prev, id] : prev.filter((item) => item !== id),
         )
@@ -358,7 +359,7 @@ export function HomePage({
       const res = await onMessageSeller(listing)
       setMessagingId(null)
       if (res.error) {
-        setMessageError(res.error)
+        setMessageError(formatSupabaseError(res.error))
       } else {
         setSelectedListing(null)
       }
@@ -793,7 +794,7 @@ export function HomePage({
           const res = await blockUser(user.id, blockTarget.sellerId)
           setBlockingSeller(false)
           if (res.error) {
-            setBlockError(res.error)
+            setBlockError(formatSupabaseError(res.error))
             return
           }
           const blockedSellerId = blockTarget.sellerId

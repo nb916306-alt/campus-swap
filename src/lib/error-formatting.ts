@@ -5,6 +5,7 @@ export function formatSupabaseError(error: unknown): string {
   if (!error) return 'Could not complete the operation.'
   if (typeof error === 'string') {
     const lower = error.toLowerCase()
+    if (error === 'You cannot block yourself.' || error === 'You already reported this listing.') return error
     if (lower.includes('rate limit') || lower.includes('too many requests') || lower.includes('security purposes')) {
       return 'Too many requests right now. Please wait a moment and try again.'
     }
@@ -20,7 +21,10 @@ export function formatSupabaseError(error: unknown): string {
     if (lower.includes('validation') || lower.includes('check constraint')) {
       return 'The data you entered does not meet requirements. Please review and try again.'
     }
-    return error
+    if (lower.includes('failed to fetch') || lower.includes('network')) {
+      return 'Could not connect. Check your internet connection and try again.'
+    }
+    return 'Could not complete the operation. Please try again.'
   }
   if (error instanceof Error) {
     return formatSupabaseError(error.message)

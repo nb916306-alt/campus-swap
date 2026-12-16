@@ -358,7 +358,9 @@ export async function createListing(
   if (!supabase) return { data: null, error: SUPABASE_CONFIG_ERROR }
 
   // Client-side cooldown guard (best-effort UX guard; server RLS is the real protection)
-  await Cooldown.guard(`listing-${input.sellerId}`, 3000)
+  if (!Cooldown.guard(`listing-${input.sellerId}`, 3000)) {
+    return { data: null, error: 'Please wait a moment before creating another listing.' }
+  }
 
   const cleanUrls = (input.imageUrls ?? [])
     .map((u) => u.trim())
@@ -426,7 +428,9 @@ export async function updateListing(
   if (!supabase) return { data: null, error: SUPABASE_CONFIG_ERROR }
 
   // Client-side cooldown guard (best-effort UX guard; server RLS is the real protection)
-  await Cooldown.guard(`listing-update-${sellerId}`, 3000)
+  if (!Cooldown.guard(`listing-update-${sellerId}`, 3000)) {
+    return { data: null, error: 'Please wait a moment before saving changes.' }
+  }
 
   const cleanUrls = input.imageUrls
     .map((u) => u.trim())

@@ -117,8 +117,8 @@ export function NotificationsPage({ onBack, onOpenLink }: NotificationsPageProps
               >
                 <span className="mt-1 flex size-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.readAt ? 'transparent' : 'var(--cs-accent)' }} />
                 <span className="min-w-0 flex-1">
-                  <span className="block break-words text-sm font-semibold text-[var(--cs-ink)]">{item.title}</span>
-                  <span className="mt-1 block break-words text-sm text-[var(--cs-ink-muted)]">{item.body}</span>
+                  <span className="cs-emoji-text block break-words text-sm font-semibold text-[var(--cs-ink)]">{item.title}</span>
+                  <span className="cs-emoji-text mt-1 block break-words text-sm text-[var(--cs-ink-muted)]">{item.body}</span>
                   <span className="mt-2 block text-[11px] text-[var(--cs-ink-muted)]">{formatTime(item.createdAt)}</span>
                 </span>
                 {item.link && <ExternalLink className="mt-1 size-4 shrink-0 text-[var(--cs-ink-muted)]" />}

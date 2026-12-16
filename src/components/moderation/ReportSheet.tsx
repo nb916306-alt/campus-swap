@@ -3,6 +3,7 @@ import { CheckCircle2, Flag, Loader2, X } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
+import { formatSupabaseError } from '@/lib/error-formatting'
 import {
   checkUserAlreadyReported,
   MAX_REPORT_DETAILS_LENGTH,
@@ -50,7 +51,7 @@ export function ReportSheet({
       if (!active) return
       setCheckingExisting(false)
       if (res.error) {
-        setErrorMsg(res.error)
+        setErrorMsg(formatSupabaseError(res.error))
       } else {
         setAlreadyReported(res.reported)
       }
@@ -95,7 +96,7 @@ export function ReportSheet({
       return
     }
     if (res.error) {
-      setErrorMsg(res.error)
+      setErrorMsg(formatSupabaseError(res.error))
       return
     }
 

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { ProductImage } from '@/components/marketplace/ProductImage'
 import { useAuth } from '@/context/AuthContext'
+import { formatSupabaseError } from '@/lib/error-formatting'
 import { deleteListing, fetchMyListings, updateListingStatus } from '@/lib/listings'
 import type { Listing, ListingStatus } from '@/types/marketplace'
 
@@ -48,7 +49,7 @@ export function MyListingsPage({
     setErrorMsg(null)
     const res = await fetchMyListings(user.id)
     if (res.error) {
-      setErrorMsg(res.error)
+      setErrorMsg(formatSupabaseError(res.error))
     } else {
       setListings(res.data)
     }
@@ -66,7 +67,7 @@ export function MyListingsPage({
     const res = await updateListingStatus(item.id, user.id, nextStatus)
     setBusyId(null)
     if (res.error) {
-      setErrorMsg(res.error)
+      setErrorMsg(formatSupabaseError(res.error))
       return
     }
     setListings((prev) =>
@@ -82,7 +83,7 @@ export function MyListingsPage({
     const res = await deleteListing(item.id, user.id, item.imageUrls)
     setBusyId(null)
     if (res.error) {
-      setErrorMsg(res.error)
+      setErrorMsg(formatSupabaseError(res.error))
       return
     }
     setListings((prev) => prev.filter((l) => l.id !== item.id))

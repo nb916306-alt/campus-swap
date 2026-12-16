@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { UserAvatar } from '@/components/auth/UserAvatar'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
 import { ProductImage } from '@/components/marketplace/ProductImage'
+import { formatSupabaseError } from '@/lib/error-formatting'
 import { fetchUserChats } from '@/lib/chats'
 import type { ChatThread } from '@/types/marketplace'
 
@@ -51,7 +52,7 @@ export function ChatsPage({
     setErrorMsg(null)
     const res = await fetchUserChats(currentUserId)
     if (res.error) {
-      setErrorMsg(res.error)
+      setErrorMsg(formatSupabaseError(res.error))
     } else {
       setThreads(res.data)
       onUnreadSynced?.(res.totalUnread)
@@ -170,7 +171,7 @@ export function ChatsPage({
 
                   <div className="mt-0.5 flex min-w-0 items-center justify-between gap-2">
                     <p
-                      className={`min-w-0 flex-1 truncate text-xs ${
+                      className={`cs-emoji-text min-w-0 flex-1 truncate text-xs ${
                         hasUnread
                           ? 'font-semibold text-[var(--cs-ink)]'
                           : 'text-[var(--cs-ink-muted)]'

@@ -41,7 +41,7 @@ begin
   if not exists (select 1 from pg_constraint where conname = 'listings_image_urls_len' and conrelid = 'public.listings'::regclass) then
     alter table public.listings add constraint listings_image_urls_len check (
       cardinality(image_urls) <= 10
-      and not exists (select 1 from unnest(image_urls) u where char_length(u) > 2048)
+      and octet_length(array_to_string(image_urls, '')) <= 20480
     );
   end if;
 

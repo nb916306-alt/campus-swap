@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5f2" />
+    <title>Offline — CampusSwap</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, -apple-system, sans-serif; background: #f7f5f2; color: #171615; }
+      @media (prefers-color-scheme: dark) { :root { background: #0d0e11; color: #f5f5f5; } }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+      main { max-width: 26rem; padding: 2rem; text-align: center; border: 1px solid color-mix(in srgb, currentColor 12%, transparent); border-radius: 1.5rem; background: color-mix(in srgb, currentColor 4%, transparent); }
+      h1 { margin-top: 0; font-size: 1.4rem; }
+      p { line-height: 1.6; opacity: .75; }
+      a { display: inline-block; margin-top: .75rem; padding: .7rem 1rem; border-radius: 999px; background: #171615; color: #f7f5f2; text-decoration: none; font-weight: 600; }
+      @media (prefers-color-scheme: dark) { a { background: #f5f5f5; color: #171615; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>You’re offline</h1>
+      <p>CampusSwap can’t connect right now. Check your connection and try again.</p>
+      <a href="/">Try again</a>
+    </main>
+  </body>
+</html>

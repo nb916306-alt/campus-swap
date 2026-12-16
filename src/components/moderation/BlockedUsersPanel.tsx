@@ -2,6 +2,7 @@ import { ArrowLeft, Loader2, ShieldOff, UserCheck } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { UserAvatar } from '@/components/auth/UserAvatar'
 import { GlassButton } from '@/components/liquid-glass/glass-button'
+import { formatSupabaseError } from '@/lib/error-formatting'
 import { fetchBlockedUsers, unblockUser } from '@/lib/moderation'
 import type { BlockedUserRecord } from '@/types/marketplace'
 
@@ -36,7 +37,7 @@ export function BlockedUsersPanel({
     setErrorMsg(null)
     const res = await fetchBlockedUsers(currentUserId)
     if (res.error) {
-      setErrorMsg(res.error)
+      setErrorMsg(formatSupabaseError(res.error))
     } else {
       setBlockedUsers(res.data)
     }
@@ -53,7 +54,7 @@ export function BlockedUsersPanel({
     const res = await unblockUser(currentUserId, record.blockedId)
     setUnblockingId(null)
     if (res.error) {
-      setErrorMsg(res.error)
+      setErrorMsg(formatSupabaseError(res.error))
       return
     }
     setBlockedUsers((prev) => prev.filter((item) => item.blockedId !== record.blockedId))
