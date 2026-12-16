@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">CampusSwap symbol — Swap C</title>
+  <defs>
+    <linearGradient id="cs-swap-gradient" gradientUnits="userSpaceOnUse" x1="32" y1="32" x2="224" y2="224">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#E85D3F"/>
+    </linearGradient>
+  </defs>
+  <g id="arrow-a" fill="url(#cs-swap-gradient)">
+    <path d="M 178.5 200.1 A 88 88 0 1 1 178.5 55.9 L 164.7 75.6 A 64 64 0 1 0 164.7 180.4 Z"/>
+    <path d="M 184 46 L 148 52 L 170 79 Z"/>
+  </g>
+  <g id="arrow-b" fill="url(#cs-swap-gradient)">
+    <path d="M 156.7 87.0 A 50 50 0 1 1 156.7 169.0 L 147.5 155.9 A 34 34 0 1 0 147.5 100.1 Z"/>
+    <path d="M 181 206 L 143 202 L 165 174 Z"/>
+  </g>
+</svg>

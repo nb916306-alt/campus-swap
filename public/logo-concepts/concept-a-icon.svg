@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title">
+  <title id="title">CampusSwap app icon - Orbit Swap</title>
+  <defs>
+    <linearGradient id="a-bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#FF7A62"/>
+      <stop offset="100%" stop-color="#D94B36"/>
+    </linearGradient>
+    <linearGradient id="a-grad" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF0EC"/>
+    </linearGradient>
+    <linearGradient id="a-sheen" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="icon-sheen" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1024" height="1024" rx="228" fill="url(#a-bg)"/>
+  <path d="M0 0 H1024 V420 C820 520 560 560 320 520 C160 492 60 440 0 380 Z" fill="url(#icon-sheen)"/>
+  <g transform="translate(152,152) scale(2.8125)">
+    <path fill="url(#a-grad)" d="M 33.1 93.5 A 101.0 101.0 0 0 1 228.8 135.0 L 246.7 136.3 L 204.2 172.0 L 184.9 132.0 L 202.8 133.2 A 75.0 75.0 0 0 0 57.5 102.3 A 13.0 13.0 0 0 1 33.1 93.5 Z"/>
+    <path fill="url(#a-grad)" d="M 222.9 162.5 A 101.0 101.0 0 0 1 27.2 121.0 L 9.3 119.7 L 51.8 84.0 L 71.1 124.0 L 53.2 122.8 A 75.0 75.0 0 0 0 198.5 153.7 A 13.0 13.0 0 0 1 222.9 162.5 Z" opacity="0.88"/>
+    <g opacity="0.45"><path fill="url(#a-sheen)" d="M 33.1 93.5 A 101.0 101.0 0 0 1 228.8 135.0 L 246.7 136.3 L 204.2 172.0 L 184.9 132.0 L 202.8 133.2 A 75.0 75.0 0 0 0 57.5 102.3 A 13.0 13.0 0 0 1 33.1 93.5 Z"/></g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">CampusSwap symbol - Pin Swap</title>
+  <defs>
+    <linearGradient id="c-grad" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#FF7A62"/>
+      <stop offset="100%" stop-color="#E85D4A"/>
+    </linearGradient>
+    <linearGradient id="c-sheen" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g id="symbol">
+    <path fill="url(#c-grad)" d="M 188.64 157.06 A 78 78 0 1 0 67.36 157.06 Q 87.68 209.53 128.00 232.00 Q 168.32 209.53 188.64 157.06 Z"/>
+    <path fill="url(#c-sheen)" d="M 188.64 157.06 A 78 78 0 1 0 67.36 157.06 Q 87.68 209.53 128.00 232.00 Q 168.32 209.53 188.64 157.06 Z" opacity="0.55"/>
+    <circle cx="128" cy="106" r="46" fill="#FFF4F1"/>
+    <path fill="#E85D4A" d="M 98.1 88.8 A 34.5 34.5 0 0 1 162.0 112.0 L 168.9 113.2 L 151.0 125.3 L 146.2 109.2 L 153.1 110.4 A 25.5 25.5 0 0 0 105.9 93.2 A 4.5 4.5 0 0 1 98.1 88.8 Z"/>
+    <path fill="#E85D4A" d="M 157.9 123.2 A 34.5 34.5 0 0 1 94.0 100.0 L 87.1 98.8 L 105.0 86.7 L 109.8 102.8 L 102.9 101.6 A 25.5 25.5 0 0 0 150.1 118.8 A 4.5 4.5 0 0 1 157.9 123.2 Z" opacity="0.82"/>
+  </g>
+</svg>

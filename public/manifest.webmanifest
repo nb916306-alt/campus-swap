@@ -1,0 +1,16 @@
+{
+  "name": "CampusSwap — Your Campus. Your Community. Your Marketplace.",
+  "short_name": "CampusSwap",
+  "description": "A student marketplace for buying, selling and exchanging on campus.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#f7f5f2",
+  "background_color": "#f7f5f2",
+  "icons": [
+    { "src": "/logo/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/logo/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/logo/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

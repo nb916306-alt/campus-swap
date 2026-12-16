@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">CampusSwap mono white - F</title>
+  <g id="symbol">
+    <path fill="currentColor" d="M 174.0 8.3 A 92 92 0 0 1 82.0 167.7 L 96.0 143.4 A 64 64 0 0 0 160.0 32.6 Z"/>
+    <path fill="currentColor" d="M 121.9 174.5 L 70.8 145.0 L 107.2 166.0 Z"/>
+    <path fill="currentColor" d="M 82.0 247.7 A 92 92 0 0 1 174.0 88.3 L 160.0 112.6 A 64 64 0 0 0 96.0 223.4 Z"/>
+    <path fill="currentColor" d="M 134.1 81.5 L 185.2 111.0 L 148.8 90.0 Z"/>
+  </g>
+</svg>
