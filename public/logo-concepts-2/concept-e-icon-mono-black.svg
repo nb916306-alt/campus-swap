@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title">
-  <title id="title">CampusSwap app icon - E</title>
-  <rect x="0" y="0" width="1024" height="1024" rx="228" fill="#171615"/>
-  <g transform="translate(160,160) scale(2.75)">
-    <path fill="#FFFFFF" d="M 46 84 Q 46 58 72 58 L 158 58 Q 184 58 184 84 L 184 170 Q 184 196 158 196 L 72 196 Q 46 196 46 170 Z"/>
-    <path fill="#FFFFFF" d="M 72 60 Q 72 34 98 34 L 184 34 Q 210 34 210 60 L 210 146 Q 210 172 184 172 L 98 172 Q 72 172 72 146 Z"/>
-    <path fill="#FFFFFF" d="M 104 118 L 130 96 L 130 110 L 152 110 M 152 138 L 126 160 L 126 146 L 104 146"/>
-  </g>
-</svg>

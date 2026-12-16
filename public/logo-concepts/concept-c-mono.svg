@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
-  <title id="title">CampusSwap symbol mono - Pin Swap</title>
-  <g id="symbol">
-    <path fill="currentColor" fill-rule="evenodd" d="M 188.64 157.06 A 78 78 0 1 0 67.36 157.06 Q 87.68 209.53 128.00 232.00 Q 168.32 209.53 188.64 157.06 Z M 128 60 A 46 46 0 1 0 128.1 60 Z M 128 68 A 38 38 0 1 1 127.9 68 Z"/>
-    <path fill="currentColor" d="M 98.1 88.8 A 34.5 34.5 0 0 1 162.0 112.0 L 168.9 113.2 L 151.0 125.3 L 146.2 109.2 L 153.1 110.4 A 25.5 25.5 0 0 0 105.9 93.2 A 4.5 4.5 0 0 1 98.1 88.8 Z"/>
-    <path fill="currentColor" d="M 157.9 123.2 A 34.5 34.5 0 0 1 94.0 100.0 L 87.1 98.8 L 105.0 86.7 L 109.8 102.8 L 102.9 101.6 A 25.5 25.5 0 0 0 150.1 118.8 A 4.5 4.5 0 0 1 157.9 123.2 Z"/>
-  </g>
-</svg>
